@@ -57,3 +57,28 @@ def student_params(student_id, assignment):
             "n_positions": 200,
         }
     raise KeyError(f"No parameters defined for assignment {assignment!r}")
+
+
+LETTERS = "abcdefgh"
+
+
+def choice_order(student_id, key, n):
+    """Per-student display order of the ``n`` options of multiple-choice question ``key``.
+
+    Uses its own random stream (``choices:<key>``), so it never changes a student's
+    parameters. Returns the option indices (0-based, as written) in display order.
+    """
+    return [int(i) for i in student_rng(student_id, f"choices:{key}").permutation(n)]
+
+
+def choice_letter(student_id, key, n, index):
+    """The letter under which option ``index`` (0-based, as written) is shown to this student."""
+    return LETTERS[choice_order(student_id, key, n).index(index)]
+
+
+def show_choices(student_id, key, options):
+    """Display the options of question ``key`` as ``"a"``, ``"b"``, ... in this student's order."""
+    from IPython.display import Markdown, display
+
+    order = choice_order(student_id, key, len(options))
+    display(Markdown("\n".join(f'* `"{LETTERS[k]}"` — {options[i]}' for k, i in enumerate(order))))
