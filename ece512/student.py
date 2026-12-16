@@ -12,7 +12,8 @@ import numpy as np
 
 def _check_id(student_id):
     if student_id is Ellipsis or not str(student_id).strip() or str(student_id).strip() == "...":
-        raise ValueError("Set STUDENT_ID to your Drexel user ID (e.g. 'abc123') first.")
+        raise ValueError("Set STUDENT_ID to your Drexel user ID (e.g. 'abc123') in the 'Your ID' cell, "
+                         "run that cell, then run the cells below it again (Runtime → Run all).")
 
 
 def student_seed(student_id, assignment):
